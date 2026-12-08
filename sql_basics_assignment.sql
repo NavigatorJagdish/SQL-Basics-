@@ -2,8 +2,7 @@
 /*
 Q1. Create a New Database and Table for Employees
 */
-CREATE DATABASE company_db;
-USE company_db;
+-- Run in a fresh practice database or a new SQLite database file.
 
 CREATE TABLE employees (
     employee_id INT PRIMARY KEY,
@@ -28,26 +27,26 @@ INSERT INTO employees (employee_id, first_name, last_name, department, salary, h
 Q3. Display All Employee Records Sorted by Salary (Lowest to Highest)
 */
 SELECT * FROM employees
-ORDER BY salary ASC;
+ORDER BY salary ASC, employee_id;
 
 /*
 Q4. Show Employees Sorted by Department (A–Z) and Salary (High → Low)
 */
 SELECT * FROM employees
-ORDER BY department ASC, salary DESC;
+ORDER BY department ASC, salary DESC, employee_id;
 
 /*
 Q5. List All Employees in the IT Department, Ordered by Hire Date (Newest First)
 */
 SELECT * FROM employees
 WHERE department = 'IT'
-ORDER BY hire_date DESC;
+ORDER BY hire_date DESC, employee_id;
 
 /*
 Q6. Create and Populate a Sales Table
 */
 CREATE TABLE sales (
-    sale_id INT,
+    sale_id INT PRIMARY KEY,
     customer_name VARCHAR(50),
     amount INT,
     sale_date DATE
@@ -64,13 +63,14 @@ INSERT INTO sales (sale_id, customer_name, amount, sale_date) VALUES
 Q7. Display All Sales Records Sorted by Amount (Highest → Lowest)
 */
 SELECT * FROM sales
-ORDER BY amount DESC;
+ORDER BY amount DESC, sale_id;
 
 /*
 Q8. Show All Sales Made by Customer “Aditi”
 */
 SELECT * FROM sales
-WHERE customer_name = 'Aditi';
+WHERE customer_name = 'Aditi'
+ORDER BY sale_date, sale_id;
 
 /*
 Q9. What is the Difference Between a Primary Key and a Foreign Key?
@@ -83,4 +83,3 @@ Q10. What Are Constraints in SQL and Why Are They Used?
 */
 -- Constraints are rules applied on table columns to maintain data accuracy and integrity.
 -- Examples: PRIMARY KEY, UNIQUE, NOT NULL, CHECK, FOREIGN KEY.
-
